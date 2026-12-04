@@ -8,7 +8,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/didail84/roseau-gestion.git"
+    "url": "https://github.com/didail84/gestion-affaires.git"
   },
   "scripts": {
     "start": "electron .",

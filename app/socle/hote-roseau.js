@@ -14,7 +14,7 @@
   'use strict';
   var S = window.Socle;
   if (!S) return;
-  S.init({logiciel: 'Roseau Gestion', version: APP.version, suite: 'chantier', cles: ['roseau-gestion'], depot: 'didail84/roseau-gestion',
+  S.init({logiciel: 'Roseau Gestion', version: APP.version, suite: 'chantier', cles: ['roseau-gestion'], depot: 'didail84/gestion-affaires',
     recharger: function () { location.reload(); }});
   /* Roseau garde ses propres raccourcis */
   S.raccourcis = S.raccourcis.filter(function (r) { return ['Ctrl+K', 'Ctrl+I', 'Ctrl+Z', 'Ctrl+Maj+Z', 'Ctrl+N', 'Ctrl+Maj+D', 'Ctrl+Maj+L', 'F1'].indexOf(r.combo) < 0; });

@@ -1,6 +1,6 @@
 /* Roseau Gestion — cœur : utilitaires, stockage, interface commune */
 'use strict';
-const APP = { nom: 'Roseau Gestion', version: '1.4.0', depot: 'didail84/roseau-gestion', schema: 1 };
+const APP = { nom: 'Roseau Gestion', version: '1.4.0', depot: 'didail84/gestion-affaires', schema: 1 };
 
 /* ---------- Utilitaires ---------- */
 const $ = (s, el = document) => el.querySelector(s);

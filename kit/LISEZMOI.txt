@@ -120,7 +120,7 @@ Mise à jour depuis une version précédente : relancez simplement l'installeur.
 MISES À JOUR
 ------------
 Au démarrage, le logiciel regarde s'il existe une nouvelle version sur
-github.com/didail84/roseau-gestion et la propose. Compatible Relais.
+github.com/didail84/gestion-affaires et la propose. Compatible Relais.
 
 FACTURATION ÉLECTRONIQUE
 ------------------------

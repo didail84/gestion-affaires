@@ -1,7 +1,7 @@
 # Roseau Gestion — fiche projet
 
 Suite **Chantier**. Gestion d'affaires pour les chantiers, dans le style d'Everwin GX.
-Dépôt : `didail84/gestion-affaires` (le logiciel attend `didail84/roseau-gestion` : renommer le dépôt).
+Dépôt : `didail84/gestion-affaires` (nom gardé : le logiciel cherche ses mises à jour à cette adresse).
 
 ## État au 4 décembre 2026
 
@@ -11,7 +11,6 @@ Dépôt : `didail84/gestion-affaires` (le logiciel attend `didail84/roseau-gesti
 
 ## Reste à faire
 
-- Renommer le dépôt en `roseau-gestion` (Settings › General › Repository name) pour que les mises à jour et Relais le trouvent.
 - Vrais devis de Didier à ajouter au banc d'essai (`tests/banc-essai.js`).
 - Distances par la route (aujourd'hui à vol d'oiseau).
 
