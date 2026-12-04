@@ -1,0 +1,117 @@
+ROSEAU GESTION 1.3.0 — Gestion d'affaires pour les chantiers
+==============================================================
+
+Devis détaillés (déboursé sec, coefficients, marges), acomptes, situations de
+travaux, factures, avoirs, retenue de garantie, paiements et relances, achats,
+stock, personnel, matériel, sous-traitants, heures, planning, rentabilité
+prévu / engagé / réalisé, trésorerie prévisionnelle et rapports.
+Fonctionne hors ligne. Internet ne sert qu'à l'IA (Gemini) et aux mises à jour.
+
+INSTALLATION
+------------
+Mac (macOS 12 ou plus récent)
+  1. Décompressez le fichier zip.
+  2. Clic droit sur « Installer_Mac.command » > Ouvrir > Ouvrir.
+  3. Suivez les messages (le mot de passe du Mac peut être demandé une fois).
+  L'application arrive dans le dossier Applications.
+
+Windows 10 / 11
+  1. Décompressez le fichier zip (clic droit > Extraire tout).
+  2. Double-cliquez « Installer_Windows.bat ».
+     Si Windows affiche « Windows a protégé votre ordinateur » :
+     Informations complémentaires > Exécuter quand même.
+  Un raccourci « Roseau Gestion » est créé sur le Bureau.
+
+Il faut une connexion Internet pendant l'installation (environ 150 Mo).
+
+PREMIER LANCEMENT
+-----------------
+1. Choisissez « Démarrer avec les exemples » pour découvrir, ou « Dossier vierge ».
+2. Réglages > Entreprise : adresse, SIRET, TVA, RCS, assurance décennale, IBAN, logo.
+   Ces informations apparaissent sur tous les devis et factures.
+3. Réglages > Calcul des prix : frais de chantier, frais généraux, bénéfice,
+   taux horaire moyen. Ils donnent le coefficient de vente.
+4. Ressources : coût horaire chargé de chaque salarié et de chaque engin.
+5. Bibliothèque > Fournitures : remplacez les prix d'exemple par vos tarifs
+   (import CSV possible : référence ; désignation ; unité ; prix).
+6. (Facultatif) Réglages > Intelligence artificielle : collez une clé Gemini
+   gratuite (https://aistudio.google.com/apikey).
+7. (Facultatif) Réglages > Utilisateurs : ajoutez un mot de passe.
+
+OÙ SONT MES DONNÉES ?
+---------------------
+Documents/Roseau Gestion/roseau-gestion-donnees.json
+Une copie de sécurité par jour dans Documents/Roseau Gestion/Sauvegardes
+(30 jours gardés). Réglages > Sauvegarde : exporter / restaurer.
+
+PAGE CLAUDE
+-----------
+La même interface existe en page Claude (mode réduit, sans installation).
+Exportez une sauvegarde depuis l'application, puis importez-la dans la page
+(Réglages > Sauvegarde et données).
+
+NOUVEAU DANS LA 1.3 : POINTAGE RELIÉ À POINTAGE CHANTIER PHYTO
+---------------------------------------------------------------
+Les fiches envoyées par les chefs d'équipe (« Envoyer à Didier », fichier
+pointage_….xlsx ou .json) se classent toutes seules dans les affaires :
+- Enregistrez le fichier reçu (WhatsApp, e-mail) dans
+  Documents/Roseau Gestion/Pointages à classer, ou laissez-le dans
+  Téléchargements. Le logiciel vérifie au démarrage puis toutes les 2 minutes,
+  classe, puis range le fichier dans « Pointages classés/AAAA-MM ».
+- Un dossier Google Drive pour ordinateur peut aussi être surveillé
+  (Réglages > Pointage > Ajouter un dossier).
+- Heures de travail et de trajet, engins, kilomètres des véhicules, frais
+  (tickets), locations, intempéries, incidents, remarques, photos et absences.
+- Ce qui n'est pas reconnu va dans Pointage > À rattacher : on choisit une fois,
+  le logiciel retient la correspondance.
+- Pointage > Listes pour Pointage : affaires, personnel, véhicules et engins à
+  coller dans l'onglet Listes de Pointage Chantier (mêmes codes partout).
+- Pensez à indiquer le matricule des salariés (Ressources > Salariés).
+Page Claude : bouton « Importer des fiches » (pas de classement automatique).
+
+NOUVEAU DANS LA 1.2 : ÉTUDE DE SITE
+-----------------------------------
+Dans chaque affaire, onglet « Étude de site » :
+- Photos avant travaux (JPEG, GPS et direction lus automatiquement) et fiche
+  de prise de vue à imprimer.
+- Données publiques (application de bureau, Internet) : altitudes et pente
+  IGN, profil du terrain, géologie BRGM, argiles, risques et sismicité
+  (Géorisques), radon, parcelle cadastrale, ensoleillement.
+- Fosse de sondage, venue d'eau, perméabilité.
+- Analyse des photos par Gemini (relief, sol, végétation, eau, accès…).
+- Avant-projet : plan d'implantation coté orienté selon la pente et
+  photomontage (génération d'image Gemini, selon les quotas de la clé).
+- Devis créé depuis l'étude, ajusté selon la pente, le rocher, l'argile,
+  l'eau, l'accès et l'exposition, et fiche d'étude de site en PDF.
+iPhone : réglez l'appareil photo sur « Le plus compatible » (JPEG).
+
+NOUVEAU DANS LA 1.1
+-------------------
+- Nouvelle interface (Suite Chantier) : accueil « Ma journée », panneau de
+  détail à droite (clic sur une ligne, double-clic pour ouvrir), barre d'état.
+- Ctrl K : tapez « situation gourdons », « relance cigales », « nouveau devis
+  Durand »… le bon écran s'ouvre déjà rempli.
+- Devis guidé en 3 étapes (filtre planté, ANC, bassin, berge, ponton, gabions).
+- Import des métrés : CSV ou JSON (code ; désignation ; unité ; quantité ; lot)
+  depuis PhytoQuant, Bassin Métré Pro, Berge & Bois, Gabion Calepin Pro,
+  ou tableau copié depuis Excel.
+- Rendements réels à la réception, révision de prix BT/TP sur les situations,
+  comparateur d'indices, signature du client à l'écran, envoi par e-mail
+  noté sur le document, pipeline glisser-déposer, passerelle Everwin (CSV),
+  bilan de fin de chantier avec photos.
+- Réglages : couleur d'accent, thème auto, densité, profils de calcul par type
+  de client, automatismes, copie hebdomadaire sur le NAS, verrouillage.
+
+Mise à jour depuis une version précédente : relancez simplement l'installeur. Vos données
+(Documents/Roseau Gestion) sont conservées.
+
+MISES À JOUR
+------------
+Au démarrage, le logiciel regarde s'il existe une nouvelle version sur
+github.com/didail84/roseau-gestion et la propose. Compatible Relais.
+
+FACTURATION ÉLECTRONIQUE
+------------------------
+Roseau Gestion prépare et suit les factures. L'envoi officiel au format
+électronique passe par la plateforme agréée de l'entreprise : utilisez les
+exports (PDF, journal des ventes CSV) pour la transmettre.

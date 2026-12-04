@@ -1,0 +1,19 @@
+{
+  "name": "roseau-gestion",
+  "productName": "Roseau Gestion",
+  "version": "1.3.0",
+  "description": "Gestion d'affaires : devis, facturation, achats, stock, ressources, planning et rentabilité des chantiers",
+  "main": "main.js",
+  "author": "Didier Beltran",
+  "license": "MIT",
+  "repository": "github:didail84/roseau-gestion",
+  "scripts": {
+    "start": "electron .",
+    "build-mac": "electron-packager . \"Roseau Gestion\" --platform=darwin --arch=x64 --out=dist --overwrite --icon=build/icon.icns --app-bundle-id=fr.didail84.roseaugestion --ignore=^/dist --ignore=^/installation --ignore=^/Installer_ --ignore=^/LISEZMOI",
+    "build-win": "electron-packager . \"Roseau Gestion\" --platform=win32 --arch=x64 --out=dist --overwrite --icon=build/icon.ico --ignore=^/dist --ignore=^/installation --ignore=^/Installer_ --ignore=^/LISEZMOI"
+  },
+  "devDependencies": {
+    "electron": "37.10.3",
+    "@electron/packager": "18.3.6"
+  }
+}

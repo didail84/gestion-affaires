@@ -1,0 +1,17 @@
+{
+  "id": "roseau-gestion",
+  "nom": "Roseau Gestion",
+  "version": "1.3.0",
+  "depot": "didail84/roseau-gestion",
+  "description": "Gestion d'affaires : devis, facturation, pointage des équipes, achats, stock, planning, rentabilité",
+  "plateformes": ["mac", "windows"],
+  "fichiers": {
+    "mac": "Roseau-Gestion-installation.zip",
+    "windows": "Roseau-Gestion-installation.zip"
+  },
+  "donnees": "Documents/Roseau Gestion",
+  "desinstallation": {
+    "mac": ["/Applications/Roseau Gestion.app"],
+    "windows": ["%LOCALAPPDATA%\\Programs\\Roseau Gestion", "%USERPROFILE%\\Desktop\\Roseau Gestion.lnk"]
+  }
+}
