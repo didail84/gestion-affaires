@@ -164,7 +164,7 @@ function analyserMetres(txt, nomFichier) {
   txt = String(txt).replace(/^﻿/, '').trim(); let lignes = []; let source = nomFichier || 'Import';
   if (/^[\[{]/.test(txt)) {
     const j = JSON.parse(txt); source = j.source || j.logiciel || source;
-    const push = (l, lot) => lignes.push({ code: l.code || l.ref || '', designation: l.designation || l.libelle || l.nom || '', unite: l.unite || l.u || '', qte: num(l.qte ?? l.quantite ?? l.quantity), lot: lot || l.lot || '' });
+    const push = (l, lot) => lignes.push({ code: l.code || l.ref || '', designation: l.designation || l.libelle || l.nom || '', unite: l.unite || l.u || '', qte: num(l.qte ?? l.quantite ?? l.quantity), lot: lot || l.lot || '', achat: num(l.achat ?? l.prixAchat ?? (l.pu == null && l.pv == null ? l.prix : 0)), pu: num(l.pu ?? l.pv ?? 0), tva: l.tva });
     if (Array.isArray(j)) j.forEach(l => push(l)); else if (j.lots) j.lots.forEach(lot => (lot.lignes || []).forEach(l => push(l, lot.titre || lot.nom))); else (j.lignes || j.metres || j.items || []).forEach(l => push(l));
   } else {
     const rows = txt.split(/\r?\n/).filter(l => l.trim()); const sep = rows[0].includes('\t') ? '\t' : (rows[0].match(/;/g) || []).length >= (rows[0].match(/,/g) || []).length ? ';' : ',';
@@ -202,7 +202,7 @@ async function importerMetres(devisId) {
       let d = devisId ? byId('devis', devisId) : null;
       if (!d) { const aid = el.querySelector('#imAff')?.value; if (!aid) return toast('Choisissez une affaire', 'bad'); d = nouveauDevis(aid); DB.add('devis', d, 'devis'); }
       const parLot = {}; res.lignes.forEach(l => { const k = l.lot || el.querySelector('#imLot').value || 'Import'; (parLot[k] = parLot[k] || []).push(l); });
-      Object.entries(parLot).forEach(([titre, L]) => d.lots.push({ id: uid(), titre, lignes: L.map(l => { const o = byId('ouvrages', l.ouvrageId); if (o) { const li = ligneDepuisOuvrage(o, r2(l.qte)); li.source = res.source; return li; } return { id: uid(), type: 'ouvrage', designation: l.designation || l.code, unite: UNITES.includes(l.unite) ? l.unite : (l.unite === 'm2' ? 'm²' : l.unite === 'm3' ? 'm³' : 'u'), qte: r2(l.qte), tva: DB.d.reglages.tvaDefaut, composants: [], prixManuel: false, source: res.source }; }) }));
+      Object.entries(parLot).forEach(([titre, L]) => d.lots.push({ id: uid(), titre, lignes: L.map(l => { const o = byId('ouvrages', l.ouvrageId); if (o) { const li = ligneDepuisOuvrage(o, r2(l.qte)); li.source = res.source; return li; } return { id: uid(), type: 'ouvrage', designation: l.designation || l.code, unite: UNITES.includes(l.unite) ? l.unite : (l.unite === 'm2' ? 'm²' : l.unite === 'm3' ? 'm³' : 'u'), qte: r2(l.qte), tva: l.tva != null && l.tva !== '' && TVA_TAUX.includes(num(l.tva)) ? num(l.tva) : DB.d.reglages.tvaDefaut, composants: num(l.achat) ? [{ id: uid(), type: 'article', refId: '', libelle: l.designation || l.code, qte: 1, perte: 0, pu: num(l.achat), puFixe: true }] : [], prixManuel: !!num(l.pu), puHT: num(l.pu) || undefined, source: res.source }; }) }));
       DB.upd('devis', d, 'import métrés ' + res.source); m.close(); location.hash = '#/devis/' + d.id; App.render(); toast(res.lignes.length + ' ligne(s) importée(s)', 'ok');
     };
   };

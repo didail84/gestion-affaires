@@ -5,16 +5,27 @@ Dépôt : `didail84/gestion-affaires` (le logiciel attend `didail84/roseau-gesti
 
 ## État au 4 décembre 2026
 
-- Version mise en ligne : **1.3.0**, telle que livrée par Didier (code du kit d'installation, sans modification).
+- Version : **1.4.0** (1.3.0 = version livrée par Didier, premier envoi).
 - Ce que fait le logiciel : devis détaillés (déboursé sec, coefficients, marges), acomptes, situations de travaux, factures, avoirs, retenue de garantie, paiements et relances, achats, stock, personnel, matériel, sous-traitants, heures et pointage, planning, rentabilité prévu / engagé / réalisé, trésorerie prévisionnelle, rapports, étude de site, assistant IA Gemini. Données dans un fichier JSON, copie quotidienne sur le NAS.
 - Technique : Electron ; code dans `app/js/` ; kit d'installation dans `kit/` ; `relais.json` pour Relais.
 
 ## Reste à faire
 
 - Renommer le dépôt en `roseau-gestion` (Settings › General › Repository name) pour que les mises à jour et Relais le trouvent.
-- Décider du rapprochement avec **Devis Global** (les deux font des devis et de la rentabilité) : reprendre dans Roseau Gestion ce que Devis Global a en plus (fournisseurs les plus proches du chantier, prix lissés avec hausse prévue, import de lots « didail-lot » et Excel, variantes comparées), ou garder Devis Global comme module de chiffrage qui alimente Roseau Gestion.
-- Passer au socle 2.0 et au contrôle qualité (banc d'essai), workflows GitHub (installateurs automatiques).
+- Vrais devis de Didier à ajouter au banc d'essai (`tests/banc-essai.js`).
+- Distances par la route (aujourd'hui à vol d'oiseau).
+
+## Décisions
+
+- 2026-12-04 : **Devis Global est regroupé dans Roseau Gestion** (choix de Didier). Repris : fournisseurs les plus proches du chantier (Achats › Fournisseurs proches), prix lissés pondérés et projetés avec la hausse prévue (Achats › Prix prévisionnels), comparaison des indices d'un devis, prix des lots importés (« didail-lot » et Excel). Le reste existait déjà dans Roseau Gestion (import des métrés, indices, rentabilité).
+- Socle 2.0 en « mode intégré » : Roseau garde sa barre d'état, sa recherche Ctrl+K, ses utilisateurs, son journal et ses sauvegardes ; le socle ajoute la base commune (clients et chantiers partagés avec les autres logiciels), les liens entre logiciels, les rapports de plantage, les Réglages communs (Ctrl+,) et la feuille des raccourcis (Ctrl+/).
+
+## Contrôle qualité
+
+`npm test` : 68 cas du socle, 15 cas du moteur de calcul (devis recalculé à la main, remise répartie, prix lissé, distances, 300 devis au hasard) et démarrage réel de l'application dans une fenêtre cachée. Le banc a trouvé un défaut de la 1.3.0 : avec une remise, la somme des bases de TVA pouvait différer du total HT d'un centime ; corrigé en 1.4.0 (l'écart d'arrondi va sur la plus grosse base).
 
 ## Historique
+
+- 2026-12-04 — **1.4.0** : fonctions de Devis Global, socle 2.0, banc d'essai, installateurs fabriqués par GitHub (electron-builder), correction de l'arrondi des bases de TVA avec remise.
 
 - 2026-12-04 : première mise en ligne du code sur GitHub.

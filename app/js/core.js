@@ -1,6 +1,6 @@
 /* Roseau Gestion — cœur : utilitaires, stockage, interface commune */
 'use strict';
-const APP = { nom: 'Roseau Gestion', version: '1.3.0', depot: 'didail84/roseau-gestion', schema: 1 };
+const APP = { nom: 'Roseau Gestion', version: '1.4.0', depot: 'didail84/roseau-gestion', schema: 1 };
 
 /* ---------- Utilitaires ---------- */
 const $ = (s, el = document) => el.querySelector(s);
@@ -90,6 +90,7 @@ const DB = {
       theme: 'clair', fraisChantier: 8, fraisGeneraux: 15, benefice: 10, tauxMO: 42, tvaDefaut: 20, tauxRetenue: 5,
       validiteDevis: 30, acompteDefaut: 30, delaiPaiement: 30, seuilMarge: 15, seuilDepassement: 90,
       numDevis: 'DEV-{AAAA}-{NNNN}', numFacture: 'FAC-{AAAA}-{NNNN}', numAvoir: 'AV-{AAAA}-{NNNN}', numCommande: 'CDE-{AAAA}-{NNNN}', numAffaire: 'AFF-{AAAA}-{NNN}', numContrat: 'CTR-{AAAA}-{NNN}',
+      hausseAnnuelle: 3, euroParKm: 0.6,
       cleGemini: '', modeleGemini: 'gemini-2.5-flash', modeleImage: 'gemini-2.5-flash-image', verifMaj: true, sauvegardesGardees: 30,
       accent: 'roseau', densite: 'normale', dossierNAS: '', derniereCopieNAS: '', verrouMin: 15,
       auto: { relances: true, situationMois: true, revision: false, alerteMarge: true, echeances: true },

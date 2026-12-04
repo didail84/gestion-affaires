@@ -1,10 +1,12 @@
 // Roseau Gestion — application de bureau (Electron)
 'use strict';
-const { app, BrowserWindow, ipcMain, dialog, shell, Menu } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog, shell, Menu, Notification } = require('electron');
+const PKG = require('./package.json');
 const path = require('path');
 const fs = require('fs');
 
-const DOSSIER = () => path.join(app.getPath('documents'), 'Roseau Gestion');
+const BANC = process.argv.includes('--banc-essai');
+const DOSSIER = () => BANC ? path.join(require('os').tmpdir(), 'roseau-banc-' + process.pid) : path.join(app.getPath('documents'), 'Roseau Gestion');
 const FICHIER = () => path.join(DOSSIER(), 'roseau-gestion-donnees.json');
 const SAUVEGARDES = () => path.join(DOSSIER(), 'Sauvegardes');
 let fenetre;
@@ -13,8 +15,9 @@ function creerFenetre() {
   fenetre = new BrowserWindow({
     width: 1440, height: 920, minWidth: 1100, minHeight: 700, title: 'Roseau Gestion', backgroundColor: '#f4f3ef',
     icon: path.join(__dirname, 'build', process.platform === 'win32' ? 'icon.ico' : 'icon.png'),
-    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true }
+    show: !BANC, webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true }
   });
+  if (BANC) require('./tests/demarrage.js')(fenetre, app);
   fenetre.loadFile(path.join(__dirname, 'app', 'index.html'));
   fenetre.webContents.setWindowOpenHandler(({ url }) => { if (/^https:\/\//.test(url)) shell.openExternal(url); return { action: 'deny' }; });
   fenetre.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('file://')) { e.preventDefault(); if (/^https:\/\//.test(url)) shell.openExternal(url); } });
@@ -30,6 +33,7 @@ const menu = [
 app.whenReady().then(() => {
   fs.mkdirSync(SAUVEGARDES(), { recursive: true });
   Menu.setApplicationMenu(Menu.buildFromTemplate(menu));
+  require('./socle-main.js').installer({ app, ipcMain, shell, dialog, Notification, PKG, fenetre: () => fenetre });
   creerFenetre();
   app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) creerFenetre(); });
 });

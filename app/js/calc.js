@@ -56,7 +56,11 @@ function totauxDevis(d) {
   res.ht = r2(res.brutHT - res.remise);
   const k = res.brutHT ? res.ht / res.brutHT : 1;
   for (const id in res.lignes) { const l = res.lignes[id]; res.tva[l.tva] = (res.tva[l.tva] || 0) + l.montant * k; }
-  for (const t in res.tva) { const base = r2(res.tva[t]); res.tva[t] = { base, montant: r2(base * num(t) / 100) }; res.totalTVA += res.tva[t].montant; }
+  for (const t in res.tva) res.tva[t] = { base: r2(res.tva[t]) };
+  /* l'arrondi de la répartition de la remise est reporté sur la plus grosse base : la somme des bases = HT exactement */
+  const taux = Object.keys(res.tva); const ecart = r2(res.ht - taux.reduce((s, t) => s + res.tva[t].base, 0));
+  if (taux.length && ecart) { const g = taux.reduce((a, b) => res.tva[b].base > res.tva[a].base ? b : a); res.tva[g].base = r2(res.tva[g].base + ecart); }
+  for (const t in res.tva) { res.tva[t].montant = r2(res.tva[t].base * num(t) / 100); res.totalTVA += res.tva[t].montant; }
   res.totalTVA = r2(res.totalTVA); res.ttc = r2(res.ht + res.totalTVA);
   res.marge = res.ht - res.ds.total; res.tauxMarge = res.ht ? res.marge / res.ht * 100 : 0; res.coefReel = res.ds.total ? res.ht / res.ds.total : 0;
   return res;

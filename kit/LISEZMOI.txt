@@ -1,4 +1,4 @@
-ROSEAU GESTION 1.3.0 — Gestion d'affaires pour les chantiers
+ROSEAU GESTION 1.4.0 — Gestion d'affaires pour les chantiers
 ==============================================================
 
 Devis détaillés (déboursé sec, coefficients, marges), acomptes, situations de
@@ -49,6 +49,18 @@ PAGE CLAUDE
 La même interface existe en page Claude (mode réduit, sans installation).
 Exportez une sauvegarde depuis l'application, puis importez-la dans la page
 (Réglages > Sauvegarde et données).
+
+NOUVEAU DANS LA 1.4 : FONCTIONS DE DEVIS GLOBAL ET SOCLE COMMUN
+----------------------------------------------------------------
+- Achats › Fournisseurs proches : pour un chantier et une catégorie, les fournisseurs
+  classés par distance, avec le coût du transport aller-retour et le délai.
+- Achats › Prix prévisionnels : prix lissé des 12 derniers mois, projeté à la date des
+  travaux avec la hausse prévue ; possibilité de l'appliquer aux articles.
+- Devis › « Comparer les indices » : les indices (variantes) d'un devis côte à côte.
+- Import des métrés : les prix des fichiers venant des autres logiciels sont repris.
+- Base commune : vos clients et chantiers sont partagés avec les autres logiciels Chantier.
+- Ctrl+, : Réglages communs (taille du texte, contraste, lecture à voix haute, statistiques).
+- Correction : avec une remise, les bases de TVA tombent maintenant juste au centime.
 
 NOUVEAU DANS LA 1.3 : POINTAGE RELIÉ À POINTAGE CHANTIER PHYTO
 ---------------------------------------------------------------
