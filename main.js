@@ -145,7 +145,7 @@ ipcMain.handle('checkUpdate', async (e, depot, version) => {
     const res = await fetch(`https://api.github.com/repos/${depot}/releases/latest`, { headers: { 'User-Agent': 'Roseau-Gestion', Accept: 'application/vnd.github+json' } });
     if (res.status === 404) return { nouvelle: false };
     if (!res.ok) return { erreur: 'GitHub ' + res.status };
-    const r = await res.json(); const v = String(r.tag_name || '').replace(/^v/, '');
+    const r = await res.json(); const v = String(r.tag_name || '').replace(/^v/i, '');
     const plus = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) > (y[i] || 0)) return true; if ((x[i] || 0) < (y[i] || 0)) return false; } return false; };
     return { nouvelle: plus(v, version), version: v, notes: r.body || '', url: r.html_url };
   } catch (err) { return { erreur: err.message }; }
