@@ -1,7 +1,7 @@
 {
   "name": "roseau-gestion",
   "productName": "Roseau Gestion",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Gestion d'affaires : devis, facturation, achats, stock, ressources, planning et rentabilité des chantiers",
   "main": "main.js",
   "author": "Didier Beltran",

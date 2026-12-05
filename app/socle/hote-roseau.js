@@ -58,4 +58,39 @@
       if (x && x.idRoseau) location.hash = o.type === 'client' ? '#/clients' : '#/affaires/' + x.idRoseau;
     });
   });
+
+  /* ---------- Socle 3.0 : Le Carrefour — nouveautés, prochainement, liens avec les autres logiciels ---------- */
+  var SC = window.Socle;
+  SC.conf.nouveautes = [{version: '1.5.0', date: '2026-12-05', lignes: [
+    {texte: 'Le Carrefour (Ctrl+Maj+K) : tous vos logiciels en tuiles, « Reprendre » là où vous en étiez, chercher dans tous les logiciels, santé de l’ensemble, copie de toutes les sauvegardes sur clé USB ou NAS.', aller: function () { window.Socle.carrefour.ouvrir(); }},
+    {texte: 'Réglages communs : thème, taille du texte, densité, langue, niveau d’affichage, clé de l’assistant IA, code de verrouillage, profils et en-tête société (PDF, devis) — changés une fois, appliqués dans tous les logiciels.', aller: function () { window.Socle.ui.reglages('communs'); }},
+    {texte: 'Fenêtre : Ctrl+Alt+← → ↑ ↓ rangent la fenêtre sur une moitié de l’écran (Ctrl+Alt+Entrée : grande), bords des panneaux à tirer à la souris, dispositions mémorisées, mode chantier à gros boutons (Ctrl+Alt+M).', aller: function () { window.Socle.fenetre.ouvrirDispositions(); }},
+    'Passer d’un logiciel à l’autre : Ctrl+Maj+1 à 9 pour vos favoris, « Côte à côte » pour en ouvrir un à droite de celui-ci, fiche chantier commune, presse-papiers chantier.',
+    'Niveau d’affichage des calculs : Simple (la réponse en clair), Détail ou Expert (Réglages communs › Affichage).',
+    {texte: 'Prochainement : votez pour les nouveautés qui vous serviraient et notez vos idées (Ctrl+K › « Mon idée »).', aller: function () { window.Socle.carrefour.ouvrirProchainement(); }},
+    'Envois reçus des autres logiciels : un chiffrage envoyé par Gabion Calepin Pro, Plan Chantier, Bassin Métré Pro ou PhytoQuant ouvre directement « Importer des métrés » pour créer le devis.'
+  ]}].concat(SC.conf.nouveautes || []);
+  SC.conf.prochainement = [
+    {id: "everwin", titre: "Export vers Everwin", texte: "Envoyer devis, affaires et factures vers Everwin GX."},
+    {id: "relances", titre: "Relances automatiques", texte: "Rappel par mail des devis sans réponse après 15 jours."},
+    {id: "planning", titre: "Planning des équipes", texte: "Planning relié au Pointage chantier (heures prévues / réelles)."},
+    {id: "renta", titre: "Rentabilité par chantier", texte: "Tableau de bord marge prévue / réelle, mise à jour chaque semaine."}
+  ];
+
+  /* ---------- Envois reçus d'un autre logiciel ---------- */
+  SC.carrefour.recevoir(function (c) {
+    if (!c || c.format !== 'didail-lot' || typeof importerMetres !== 'function') return false;
+    location.hash = '#/devis'; SC.ui.fermerPanneau();
+    setTimeout(function () { importerMetres(null, JSON.stringify(c), (c.source || c.de || 'Envoi') + (c.titre ? ' — ' + c.titre : '')); }, 500);
+    return true;
+  });
+  SC.carrefour.surColler('lignes', function (el) { importerMetres(null, JSON.stringify({format: 'didail-lot', source: el.de, lots: [{titre: el.titre, lignes: el.lignes}]}), el.de); }, 'Créer un devis avec');
+  if (typeof DB !== 'undefined' && DB.add) {
+    var addOrig = DB.add;
+    DB.add = function (coll, rec) {
+      var r = addOrig.apply(DB, arguments);
+      try { if (coll === 'devis' || coll === 'affaires') { var a = coll === 'affaires' ? rec : (typeof byId === 'function' ? byId('affaires', rec.affaireId) : null); SC.carrefour.noter({type: coll, titre: (coll === 'devis' ? 'Devis ' + (rec.numero || '') : 'Affaire ' + (rec.nom || '')).trim(), chantier: a && a.nom}); } } catch (e) { /* rien */ }
+      return r;
+    };
+  }
 })();

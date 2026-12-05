@@ -1,7 +1,7 @@
 {
   "id": "roseau-gestion",
   "nom": "Roseau Gestion",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "depot": "didail84/gestion-affaires",
   "description": "Gestion d'affaires : devis, facturation, pointage des équipes, achats, stock, planning, rentabilité",
   "plateformes": ["mac", "windows"],

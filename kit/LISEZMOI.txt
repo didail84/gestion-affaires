@@ -1,4 +1,4 @@
-ROSEAU GESTION 1.4.0 — Gestion d'affaires pour les chantiers
+ROSEAU GESTION 1.5.0 — Gestion d'affaires pour les chantiers
 ==============================================================
 
 Devis détaillés (déboursé sec, coefficients, marges), acomptes, situations de

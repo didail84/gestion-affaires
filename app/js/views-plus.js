@@ -186,7 +186,7 @@ function analyserMetres(txt, nomFichier) {
   });
   return { source, lignes };
 }
-async function importerMetres(devisId) {
+async function importerMetres(devisId, texteRecu, sourceRecue) {
   if (lectureSeule()) return;
   const m = modal({ titre: 'Importer des métrés', taille: 'xwide', corps: `<p>Fichier exporté par <b>PhytoQuant, Bassin Métré Pro, Berge & Bois, Gabion Calepin Pro</b> (CSV ou JSON), ou tableau copié depuis Excel. Colonnes reconnues : code ; désignation ; unité ; quantité ; lot (facultatif).</p>
 <div class="actions mb"><button class="btn pri" id="imFile">Choisir un fichier</button><span class="mut small">ou collez ci-dessous :</span></div><textarea id="imTxt" style="min-height:90px;font-family:var(--mono);font-size:12px" placeholder="PHY-02	Géomembrane EPDM	m²	412&#10;Gabions 1×1	m³	18"></textarea><div class="actions mt"><button class="btn" id="imAn">Analyser le texte collé</button></div><div id="imRes" class="mt"></div>` });
@@ -206,6 +206,8 @@ async function importerMetres(devisId) {
       DB.upd('devis', d, 'import métrés ' + res.source); m.close(); location.hash = '#/devis/' + d.id; App.render(); toast(res.lignes.length + ' ligne(s) importée(s)', 'ok');
     };
   };
+  /* envoi reçu d'un autre logiciel (Carrefour du socle) : déjà analysé, il n'y a plus qu'à vérifier et choisir l'affaire */
+  if (texteRecu) { try { res = analyserMetres(texteRecu, sourceRecue || 'Envoi reçu'); montrer(); } catch (e) { toast('Envoi illisible : ' + e.message, 'bad'); } }
   el.querySelector('#imFile').onclick = async () => { const f = await Platform.openFile('.csv,.json,.txt,text/csv,application/json'); if (!f) return; try { res = analyserMetres(await readFileText(f), f.name); montrer(); } catch (e) { toast('Fichier illisible : ' + e.message, 'bad'); } };
   el.querySelector('#imAn').onclick = () => { try { res = analyserMetres(el.querySelector('#imTxt').value, 'Métrés collés'); if (!res.lignes.length) return toast('Aucune ligne reconnue', 'bad'); montrer(); } catch (e) { toast('Texte illisible : ' + e.message, 'bad'); } };
 }
