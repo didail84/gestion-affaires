@@ -1,0 +1,15 @@
+{
+  "logiciel": "Roseau Gestion",
+  "bancs": [
+    "node tests/banc-essai.js"
+  ],
+  "mutation": {
+    "fichiers": [
+      "app/js/calc.js"
+    ],
+    "commande": "node tests/banc-essai.js",
+    "mutants": 30,
+    "seuil": 0.1,
+    "objectif": 0.7
+  }
+}
