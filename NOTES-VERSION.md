@@ -1,5 +1,8 @@
 ## Roseau Gestion 1.5.0
 
+### Propriété
+- Mention en bas de la fenêtre et dans « À propos » : **© DIDIER BELTRAN — Toute reproduction et modification du logiciel est interdite.** Licence : tous droits réservés.
+
 ### Socle 3.0 « Le Carrefour » — tous les logiciels reliés
 - **Le Carrefour (Ctrl+Maj+K)** : tous vos logiciels en tuiles (ouvrir, côte à côte, mise à jour disponible), « Reprendre » là où vous en étiez, chercher dans tous les logiciels, santé de l’ensemble, copie de toutes les sauvegardes sur clé USB ou NAS.
 - **Réglages communs** (Ctrl+, › Partage et société) : thème, taille du texte, densité, langue, niveau d’affichage, clé de l’assistant IA, code de verrouillage, profils et en-tête société — changés une fois, appliqués partout.

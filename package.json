@@ -5,7 +5,7 @@
   "description": "Gestion d'affaires : devis, facturation, achats, stock, ressources, planning et rentabilité des chantiers",
   "main": "main.js",
   "author": "Didier Beltran",
-  "license": "MIT",
+  "license": "UNLICENSED",
   "repository": {
     "type": "git",
     "url": "https://github.com/didail84/gestion-affaires.git"
