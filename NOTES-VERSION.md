@@ -1,7 +1,17 @@
-## Roseau Gestion 1.5.0
+## Roseau Gestion 1.6.0
+
+### Partager (socle 3.3)
+- Envoyer (📤 en bas de la fenêtre, Ctrl+Maj+E) : par WhatsApp ou par mail, avec le PDF de l’écran affiché ; carnet de contacts commun à tous les logiciels.
+- Imprimer (🖨, Ctrl+P) : avec l’en-tête de la société, la date, les numéros de page et la mention © DIDIER BELTRAN en pied de page.
+- Documents et photos (📎, Ctrl+Maj+J) : pièces jointes rangées par dossier ; Numériser avec le scanner de l’ordinateur, la caméra ou une photo — recadrée, contrastée, plusieurs pages réunies en un seul PDF.
 
 ### Propriété
-- Mention en bas de la fenêtre et dans « À propos » : **© DIDIER BELTRAN — Toute reproduction et modification du logiciel est interdite.** Licence : tous droits réservés.
+- © DIDIER BELTRAN — Toute reproduction et modification du logiciel est interdite (en bas de la fenêtre, dans « À propos » et en pied de chaque impression).
+
+---
+
+## Roseau Gestion 1.5.0
+
 
 ### Socle 3.0 « Le Carrefour » — tous les logiciels reliés
 - **Le Carrefour (Ctrl+Maj+K)** : tous vos logiciels en tuiles (ouvrir, côte à côte, mise à jour disponible), « Reprendre » là où vous en étiez, chercher dans tous les logiciels, santé de l’ensemble, copie de toutes les sauvegardes sur clé USB ou NAS.
